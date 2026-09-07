@@ -50,13 +50,18 @@ export function parseSpan(value: string): Span {
 }
 
 /**
- * Durations as a model writes them: "10h", "90m", "1h30m", or plain minutes.
+ * Durations as a model writes them: "10h", "90m", "1h30m", or a bare number.
  * Returned in milliseconds.
+ *
+ * A bare number means HOURS. Every model that wrote "12 hours a week" as a
+ * goal sent `target: 12`, and reading that as minutes turned a twelve-hour
+ * target into a twelve-minute one — a silent sixty-fold error in the value the
+ * user cares most about. Minutes still work when said explicitly: "90m".
  */
 export function parseDuration(value: string | number): number {
-  if (typeof value === "number") return value * 60_000;
+  if (typeof value === "number") return value * 3_600_000;
   const text = String(value).trim().toLowerCase();
-  if (/^\d+$/.test(text)) return Number(text) * 60_000;
+  if (/^\d+(\.\d+)?$/.test(text)) return Number(text) * 3_600_000;
 
   const m = /^(?:(\d+(?:\.\d+)?)h)?\s*(?:(\d+)m)?$/.exec(text);
   if (!m || (!m[1] && !m[2])) {

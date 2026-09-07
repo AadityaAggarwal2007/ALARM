@@ -838,11 +838,33 @@ export async function applyPlan(
             ? parseDuration(op.target as string)
             : Number(op.target || 0);
 
-        const scopeObj = (
-          typeof op.scope === "string"
-            ? { category: op.scope }
-            : op.scope || {}
-        ) as { category?: string; sub?: string };
+        // A goal's scope is not a place to create categories. Models wrote
+        // "week", "weekly", "all", "future", even "until 2026-12-15" here, and
+        // coercing every string into a category name created six junk entries
+        // in the user's own category list. A string now only counts if it
+        // names a category that already exists; everything else means "all".
+        const PERIOD_OR_ALL = /^(all|any|every|everything|week|weekly|day|daily|month|monthly|year|yearly|total)$/i;
+        let scopeObj: { category?: string; sub?: string } = {};
+        if (typeof op.scope === "string") {
+          const wanted = norm(op.scope);
+          if (!PERIOD_OR_ALL.test(op.scope.trim()) && categories.has(wanted)) {
+            scopeObj = { category: op.scope };
+          }
+        } else if (op.scope && typeof op.scope === "object") {
+          scopeObj = op.scope as { category?: string; sub?: string };
+          // Same rule for the object form.
+          if (scopeObj.category && !categories.has(norm(scopeObj.category))) {
+            const known = [...categories.keys()].slice(0, 8).join(", ");
+            throw new Error(
+              `goal scope category "${scopeObj.category}" does not exist. ` +
+                `Known categories: ${known}. Schedule a block in it first, or omit scope for everything.`
+            );
+          }
+        }
+        // A bare category alongside scope, which several models wrote.
+        if (!scopeObj.category && typeof op.category === "string" && categories.has(norm(op.category))) {
+          scopeObj = { category: op.category };
+        }
         let mainCategoryId: number | null = null;
         let subCategoryId: number | null = null;
         let scopeType = "ALL";
