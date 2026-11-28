@@ -31,6 +31,19 @@ the app to be installed to the Home Screen — iOS refuses web push in a plain
 Safari tab. It is a notification, not an alarm: it chimes once and respects
 silent mode. Tapping it opens the app, which then rings properly.
 
+## Built for an AI agent to drive
+
+The planner is also controlled by my AI assistant, so it has a small API made for an LLM rather than for people:
+
+| Endpoint | What it does |
+| --- | --- |
+| `GET /api/ai/describe` | The API explains itself in prose and examples, so a model can learn it in one call without outside docs. Errors elsewhere point back here. |
+| `GET /api/ai/context` | One read with everything the agent needs: schedule, rules, goals and inbox. |
+| `GET /api/ai/query` | Analytics only when asked, so the usual context stays small and cheap. |
+| `POST /api/ai/apply` | One write endpoint taking a list of operations. The whole plan is validated as a dry run first and runs only if every step is valid, so a bad step can't leave the day half-changed. `dryRun: true` returns the diff without saving. |
+
+Agents sign in with revocable bearer tokens, created in Settings. People use the normal cookie login.
+
 ## Setup
 
 ```bash
