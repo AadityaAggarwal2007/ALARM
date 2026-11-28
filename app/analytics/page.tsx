@@ -198,7 +198,7 @@ export default function AnalyticsPage() {
             <span
               key={c.hour}
               className="bar-col"
-              title={`${c.hour}:00 — ${c.count} created`}
+              title={`${c.hour}:00 - ${c.count} created`}
             >
               <span
                 style={{ height: `${Math.round((c.count / maxCreate) * 100)}%` }}
@@ -260,9 +260,9 @@ export default function AnalyticsPage() {
             value={metrics.avgTasksPerDay.toFixed(1)}
           />
           <Stat label="Hours/day" value={fmtDuration(metrics.avgMsPerDay)} />
-          <Stat label="Busiest" value={metrics.busiestDay || "—"} />
+          <Stat label="Busiest" value={metrics.busiestDay || "-"} />
           <Stat label="Longest" value={fmtDuration(metrics.longestMs)} />
-          <Stat label="Top" value={metrics.topCategory || "—"} />
+          <Stat label="Top" value={metrics.topCategory || "-"} />
           <Stat label="Active days" value={String(metrics.activeDays)} />
         </div>
       </section>
@@ -319,7 +319,7 @@ function Row({
         <div
           key={h}
           className="hm-cell"
-          title={`${label} ${h}:00 — ${v}`}
+          title={`${label} ${h}:00 - ${v}`}
           style={{ opacity: v === 0 ? 0.06 : 0.2 + (v / max) * 0.8 }}
         />
       ))}

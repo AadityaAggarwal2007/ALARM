@@ -1,6 +1,6 @@
 # Alarm
 
-An alarm you have to earn your way out of. It runs in the browser on your phone —
+An alarm you have to earn your way out of. It runs in the browser on your phone -
 to silence it you must solve math problems or retype a phrase, correctly, several
 times in a row.
 
@@ -11,12 +11,12 @@ independent layers.
 
 | Layer | Covers | Loudness |
 | --- | --- | --- |
-| Keep-alive audio track | App open — phone locked or switched to another app | Full volume, continuous |
+| Keep-alive audio track | App open - phone locked or switched to another app | Full volume, continuous |
 | Server web push | App fully closed | One notification chime |
 
 **The audio layer.** iOS suspends a page's timers as soon as it is backgrounded,
 unless the page is actively playing media. So the app plays a 40 Hz tone at
-0.00015 amplitude — inaudible through a phone speaker, but not digital silence,
+0.00015 amplitude - inaudible through a phone speaker, but not digital silence,
 which iOS treats as nothing playing at all. When the alarm is due, the same
 `<audio>` element swaps to a loud two-tone siren. iOS ignores
 `HTMLAudioElement.volume`, so the loudness is baked into the generated waveform
@@ -27,7 +27,7 @@ Cost: roughly 1–2% extra battery per hour.
 
 **The push layer.** If the app is closed, the audio trick is gone with it. The
 server holds the alarm time and sends a Web Push at that moment. This requires
-the app to be installed to the Home Screen — iOS refuses web push in a plain
+the app to be installed to the Home Screen - iOS refuses web push in a plain
 Safari tab. It is a notification, not an alarm: it chimes once and respects
 silent mode. Tapping it opens the app, which then rings properly.
 
@@ -77,7 +77,7 @@ Two hard requirements for the push layer:
 
 Alarms are stored as JSON on disk (`./data`, or set `ALARM_DATA_DIR`). A
 scheduler started from `instrumentation.ts` polls every 10 seconds and sends due
-pushes. A push more than 5 minutes late is dropped rather than fired — the
+pushes. A push more than 5 minutes late is dropped rather than fired - the
 moment has passed.
 
 Note the push fallback fires from the server, so if that box is down at alarm

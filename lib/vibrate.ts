@@ -3,7 +3,7 @@
  *
  * `navigator.vibrate` fires a pattern once and then stops, so a continuous
  * alarm has to re-issue the pattern on a timer. Support is Android-only in
- * practice — iOS Safari does not implement the Vibration API at all, which is
+ * practice - iOS Safari does not implement the Vibration API at all, which is
  * why the setting is presented as a bonus on top of the siren rather than a
  * replacement for it.
  */

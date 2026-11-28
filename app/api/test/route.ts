@@ -32,7 +32,7 @@ export async function POST() {
         { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
         {
           title: "Test buzz",
-          body: `Buzz ${i + 1} of ${BUZZES} — this is what a block feels like.`,
+          body: `Buzz ${i + 1} of ${BUZZES} - this is what a block feels like.`,
           repeat: i + 1,
         }
       );

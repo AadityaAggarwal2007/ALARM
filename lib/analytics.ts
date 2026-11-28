@@ -207,7 +207,7 @@ export async function computeCategoryDetail(categoryId: number, range: Range) {
 
   const bySub = new Map<string, { ms: number; count: number }>();
   for (const t of tasks) {
-    const name = t.subCategory?.name ?? "—";
+    const name = t.subCategory?.name ?? "-";
     const row = bySub.get(name) ?? { ms: 0, count: 0 };
     row.ms += dur(t);
     row.count += 1;

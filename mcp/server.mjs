@@ -2,7 +2,7 @@
 /**
  * Discipline MCP server.
  *
- * Exposes the planner to any MCP-capable client — Claude Code, Claude Desktop,
+ * Exposes the planner to any MCP-capable client - Claude Code, Claude Desktop,
  * Cursor, and anything else that speaks the protocol. It is a thin shell over
  * the HTTP API rather than a second implementation: the same validation, the
  * same recurrence rules, one source of truth.
@@ -57,7 +57,7 @@ server.registerTool(
   {
     title: "Get schedule and context",
     description:
-      "Everything needed to reason about the schedule in one call: today's date and timezone, categories and subcategories, every block in a window (with its enforcement settings and how late it was actually started), repeating rules, goals, and the inbox. Call this first. Set analytics for the discipline summary — how many enforced blocks were kept, average lateness — instead of a second call.",
+      "Everything needed to reason about the schedule in one call: today's date and timezone, categories and subcategories, every block in a window (with its enforcement settings and how late it was actually started), repeating rules, goals, and the inbox. Call this first. Set analytics for the discipline summary - how many enforced blocks were kept, average lateness - instead of a second call.",
     inputSchema: {
       from: z.string().optional().describe('Start date "YYYY-MM-DD". Defaults to today.'),
       days: z.number().optional().describe("Window length in days. Default 14, max 120."),
@@ -65,7 +65,7 @@ server.registerTool(
         .array(z.enum(["categories", "blocks", "rules", "goals", "inbox"]))
         .optional()
         .describe(
-          "Only these sections. Ask for what you need — a 60-day block list is large, and editing a repeating rule usually needs only ['rules']."
+          "Only these sections. Ask for what you need - a 60-day block list is large, and editing a repeating rule usually needs only ['rules']."
         ),
       analytics: z.boolean().optional().describe("Include the discipline and time-use summary."),
     },
@@ -90,7 +90,7 @@ server.registerTool(
       "A whole term of classes is one `schedule` op with `repeat`, and \"make the Friday ones vibrate\" is one `update` op with a weekday selector. " +
       "The plan is validated in full before anything is written, so it cannot half-apply. " +
       "IMPORTANT: nothing repeats unless you pass `repeat`, and update/delete never rewrite a repeating rule unless you pass `scope`. " +
-      "If a selector hits rule-generated blocks without a scope the call is refused with `needsScope` and nothing changes — put that question to the user rather than guessing. " +
+      "If a selector hits rule-generated blocks without a scope the call is refused with `needsScope` and nothing changes - put that question to the user rather than guessing. " +
       "Times are local wall-clock: \"16:00-18:00\", never ISO or UTC. " +
       "Call describe_api for the full op reference.",
     inputSchema: {

@@ -1,5 +1,5 @@
 /**
- * Pure formatting for repeat rules — no database import.
+ * Pure formatting for repeat rules - no database import.
  *
  * Kept apart from lib/repeat.ts because the templates screen is a client
  * component: importing it from the module that talks to Prisma would drag

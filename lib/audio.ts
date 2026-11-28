@@ -141,7 +141,7 @@ export class AlarmAudio {
     this.ringing = true;
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: "ALARM — solve the challenge",
+        title: "ALARM - solve the challenge",
         artist: "Alarm",
       });
     }
@@ -160,7 +160,7 @@ export class AlarmAudio {
 
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: "ALARM — solve the challenge",
+        title: "ALARM - solve the challenge",
         artist: "Alarm",
       });
     }

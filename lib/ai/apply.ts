@@ -14,7 +14,7 @@ import { categoryMeta } from "../categories";
  * `schedule` makes plain one-off blocks; it creates a repeating rule only when
  * `repeat` is given explicitly. `update` and `delete` default to scope "this",
  * touching single occurrences. If a selector lands on rule-generated blocks and
- * no scope was stated, nothing is written at all — the engine returns
+ * no scope was stated, nothing is written at all - the engine returns
  * `needs_scope` so the model can put the question back to a human. Guessing
  * there means silently changing an alarm weeks into the future.
  */
@@ -116,7 +116,7 @@ function enforceFields(e: EnforceInput | null | undefined) {
  * Reminders, chosen individually.
  *
  * `true` means the ordinary "tell me when it starts"; a list picks exact
- * lead times. These are the gentle layer — one notification, unlike an
+ * lead times. These are the gentle layer - one notification, unlike an
  * enforced block, which repeats until solved.
  */
 const REMINDER_FIELDS: Record<string, string> = {
@@ -363,8 +363,8 @@ export async function applyPlan(
   const KINDS = ["schedule", "update", "delete", "goal", "goal_delete", "inbox", "rule"];
 
   /**
-   * Both Claude models reached for `{ "schedule": { ... } }` — the op name as a
-   * key wrapping its own arguments — rather than `{ "op": "schedule", ... }`.
+   * Both Claude models reached for `{ "schedule": { ... } }` - the op name as a
+   * key wrapping its own arguments - rather than `{ "op": "schedule", ... }`.
    * It is a perfectly reasonable reading, and rejecting it only bought a wasted
    * round trip before they retried in the documented shape. Accepting it costs
    * nothing and removes a whole class of retry.
@@ -463,7 +463,7 @@ export async function applyPlan(
           });
 
           // Re-applying an edited rule replaces its future occurrences, but
-          // never the past — history stays as it actually happened.
+          // never the past - history stays as it actually happened.
           if (existing) {
             const today = dateKey();
             const removed = await prisma.timeTask.deleteMany({
@@ -485,7 +485,7 @@ export async function applyPlan(
         }
 
         // A model that never looked up the current date schedules from its own
-        // training cutoff — five of seven tested placed "this Saturday" in 2023
+        // training cutoff - five of seven tested placed "this Saturday" in 2023
         // or 2024. Those blocks are silently useless, so a far-past date is
         // refused and the error carries today's date, which fixes it in one
         // round trip instead of leaving a dead block behind. Deliberate
@@ -503,8 +503,8 @@ export async function applyPlan(
 
         // --- One-off blocks. The default, deliberately. ---
         //
-        // A key promises idempotency — describe_api states that re-sending a
-        // plan edits what the key made rather than duplicating it — and that
+        // A key promises idempotency - describe_api states that re-sending a
+        // plan edits what the key made rather than duplicating it - and that
         // was only ever true for rules. A model that retried a one-off block
         // (a tool result it misread, a second pass over its own plan) silently
         // produced two. Re-applying a key now replaces what it made.
@@ -610,7 +610,7 @@ export async function applyPlan(
         // "all" previously refetched every block of the rule and discarded the
         // selector, so "change the Fridays, all occurrences" silently rewrote
         // Mondays and Wednesdays too. Every model tested sent exactly that
-        // shape — weekdays FRIDAY with scope all — and meant "all the Fridays".
+        // shape - weekdays FRIDAY with scope all - and meant "all the Fridays".
         // Their reading is the correct one.
         const todayKey = dateKey();
         const targets =
@@ -708,7 +708,7 @@ export async function applyPlan(
         // "future" has to reach the rule, or occurrences generated later
         // silently revert. But a rule holds ONE set of settings across all its
         // weekdays, so patching it in place when only some weekdays were
-        // selected would corrupt the others — changing Fridays would quietly
+        // selected would corrupt the others - changing Fridays would quietly
         // change every future Monday too. When the selection is a strict
         // subset, the rule is split instead: the targeted weekdays move to a
         // new rule carrying the change, and the original keeps the rest.
@@ -750,7 +750,7 @@ export async function applyPlan(
               continue;
             }
 
-            // Strict subset — split.
+            // Strict subset - split.
             const base = {
               startTime: rule.startTime,
               endTime: rule.endTime,

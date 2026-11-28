@@ -1,10 +1,10 @@
-// Discipline — planner and alarm as one system.
+// Discipline - planner and alarm as one system.
 //
 // The central decision in this schema is that TimeTask is BOTH a scheduled
 // block and an alarm. There is no separate alarm table and nothing to keep in
 // sync: a block with `enforce` set rings at its start time and will not stop
 // until the challenge is solved. That is what makes the schedule binding
-// rather than decorative, and it is why the app has no "Alarms" screen — the
+// rather than decorative, and it is why the app has no "Alarms" screen - the
 // schedule is the alarm list.
 //
 // SQLite rather than Postgres: this is a single-user app running on one
@@ -25,7 +25,7 @@ model TimeTask {
 
   // Local calendar day as "YYYY-MM-DD". Stored separately from startTime so a
   // day's schedule is one indexed lookup and never a timezone-sensitive range
-  // query — the whole app is one person in one timezone.
+  // query - the whole app is one person in one timezone.
   date      String
   startTime DateTime
   endTime   DateTime
@@ -71,10 +71,10 @@ model TimeTask {
   difficulty      String  @default("easy") // easy | medium | hard
   requiredCorrect Int     @default(3)
   // An escalation ladder, quietest first:
-  //   SILENT  — one notification, then nothing. A nudge.
-  //   VIBRATE — notifications repeat, so the phone buzzes continuously.
-  //   SIREN   — repeats, plus a loud two-tone alarm.
-  //   VOICE   — repeats, plus the block spoken aloud.
+  //   SILENT  - one notification, then nothing. A nudge.
+  //   VIBRATE - notifications repeat, so the phone buzzes continuously.
+  //   SIREN   - repeats, plus a loud two-tone alarm.
+  //   VOICE   - repeats, plus the block spoken aloud.
   // Only SILENT sends a single push; the rest keep going until solved.
   wakeMode        String  @default("SIREN")
   voiceText       String?

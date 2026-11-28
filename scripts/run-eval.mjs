@@ -16,7 +16,7 @@ const TOKEN = process.env.DISCIPLINE_TOKEN;
 const OUT = process.env.OUT || "eval-results.json";
 
 const ORDER = [
-  // Flash — cheap, run first.
+  // Flash - cheap, run first.
   "gemini-3-flash",
   "gemini-3-flash-agent",
   "gemini-3.8-flash-tiered",
@@ -33,12 +33,12 @@ const ORDER = [
   "gemini-2.5-flash",
   "gemini-2.5-flash-thinking",
   "gemini-2.5-flash-lite",
-  // Pro — moderate quota.
+  // Pro - moderate quota.
   "gemini-3.1-pro-low",
   "gemini-pro-agent",
   "gemini-3.1-pro-high",
   "gemini-2.5-pro",
-  // Claude — scarce. Last, and behind a long gap.
+  // Claude - scarce. Last, and behind a long gap.
   "claude-sonnet-4-6",
   "claude-opus-4-6-thinking",
 ];

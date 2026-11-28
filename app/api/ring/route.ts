@@ -33,8 +33,8 @@ export async function POST(request: Request) {
     ? Number(body.attempts)
     : 0;
 
-  // First write wins. A second call — a stale tab that was still polling, a
-  // retry, a double tap — would otherwise overwrite the record with a later
+  // First write wins. A second call - a stale tab that was still polling, a
+  // retry, a double tap - would otherwise overwrite the record with a later
   // time and zero attempts, quietly making the discipline history a lie.
   const { count } = await prisma.timeTask.updateMany({
     where: { id, dismissedAt: null },

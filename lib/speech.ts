@@ -1,7 +1,7 @@
 /**
  * Spoken alarms, via the Web Speech API.
  *
- * Like the siren, this only reaches you while the page is alive — iOS suspends
+ * Like the siren, this only reaches you while the page is alive - iOS suspends
  * a backgrounded tab and speech goes with it. The repeating push notification
  * is still the layer that works with the app closed; voice is what happens
  * when you are looking at the phone, or it is on the desk beside you.
@@ -19,7 +19,7 @@ export class AlarmSpeech {
 
   /**
    * Must be called from inside a user gesture the first time, or iOS refuses
-   * to speak for the rest of the page's life — the same rule the audio track
+   * to speak for the rest of the page's life - the same rule the audio track
    * lives under.
    */
   static prime(): void {

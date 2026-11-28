@@ -8,7 +8,7 @@
 //   pm2 start ecosystem.config.js
 //   pm2 save
 //
-// `pm2 save` is the part that matters — without it the processes do not come
+// `pm2 save` is the part that matters - without it the processes do not come
 // back after a reboot, and a reboot overnight means no alarm in the morning.
 
 module.exports = {

@@ -53,7 +53,7 @@ export default function OverviewPage() {
     await fetch("/api/undefined-tasks", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      // Multi-line paste becomes one task per line — the batch-create path.
+      // Multi-line paste becomes one task per line - the batch-create path.
       body: JSON.stringify(
         note.includes("\n")
           ? { bulk: note, mainCategoryId: categories[0].id }
@@ -251,7 +251,7 @@ export default function OverviewPage() {
           <textarea
             value={newNote}
             onChange={(e) => setNewNote(e.target.value)}
-            placeholder="Add one, or paste a list — one per line"
+            placeholder="Add one, or paste a list - one per line"
             rows={2}
           />
           <button className="ghost" onClick={addInbox} disabled={!newNote.trim()}>

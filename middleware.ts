@@ -11,7 +11,7 @@ async function sha256Hex(input: string): Promise<string> {
 }
 
 async function sessionToken(): Promise<string> {
-  // Kept out of source on purpose — see lib/auth.ts.
+  // Kept out of source on purpose - see lib/auth.ts.
   return sha256Hex((process.env.ALARM_PASSWORD || "") + ":alarm-app-salt");
 }
 

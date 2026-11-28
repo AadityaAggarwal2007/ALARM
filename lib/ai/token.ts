@@ -5,7 +5,7 @@ import { prisma } from "../db";
  * Bearer tokens for agents.
  *
  * The human UI rides a cookie, which an MCP server or a model calling from
- * elsewhere cannot obtain. Tokens are stored hashed — the plaintext is shown
+ * elsewhere cannot obtain. Tokens are stored hashed - the plaintext is shown
  * once, at creation, and is unrecoverable after that.
  */
 

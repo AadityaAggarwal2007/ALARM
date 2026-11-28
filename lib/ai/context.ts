@@ -18,7 +18,7 @@ export type ContextOptions = {
   days?: number;
   /**
    * Which sections to return. Most questions need one or two, and a 60-day
-   * block list is ~3300 tokens the model usually has no use for — so the
+   * block list is ~3300 tokens the model usually has no use for - so the
    * caller pays only for what it asks for.
    */
   include?: string[];
@@ -63,7 +63,7 @@ export async function buildContext(opts: ContextOptions = {}) {
   ]);
 
   // The same names the UI shows, so a human and an agent describe the schedule
-  // identically — "Sleep", never "SLEEP".
+  // identically - "Sleep", never "SLEEP".
   const label = (c: { id: number; customName: string | null; defaultType: string | null }) =>
     categoryMeta(c).label;
 

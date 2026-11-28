@@ -66,7 +66,7 @@ export async function POST(request: Request) {
   let template;
 
   if (id) {
-    // Repeat rules are replaced wholesale — simpler and safer than diffing,
+    // Repeat rules are replaced wholesale - simpler and safer than diffing,
     // and they are only ever edited as a set in the UI.
     await prisma.repeatTime.deleteMany({ where: { templateId: id } });
     template = await prisma.template.update({

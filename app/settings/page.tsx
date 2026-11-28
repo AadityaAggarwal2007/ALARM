@@ -63,7 +63,7 @@ export default function SettingsPage() {
     }
     const permission = await Notification.requestPermission();
     if (permission !== "granted") {
-      setNote("Notifications denied — enforced blocks cannot reach you.");
+      setNote("Notifications denied - enforced blocks cannot reach you.");
       return;
     }
     const vapid = await fetch("/api/vapid").then((r) => r.json());
@@ -107,7 +107,7 @@ export default function SettingsPage() {
       <header className="page-head">
         <div>
           <h1>Settings</h1>
-          <p className="sub">Personal app — no accounts, no sync service.</p>
+          <p className="sub">Personal app - no accounts, no sync service.</p>
         </div>
         <a className="icon-btn" href="/" aria-label="Back">
           ✕
@@ -120,8 +120,8 @@ export default function SettingsPage() {
           <span className="pill">
             <span className={`dot${pushOk ? "" : " warn"}`} />
             {pushOk
-              ? "On — this is what makes enforced blocks work"
-              : "Off — enforced blocks cannot reach you"}
+              ? "On - this is what makes enforced blocks work"
+              : "Off - enforced blocks cannot reach you"}
           </span>
           <p className="note">
             Blocks are sent from the server, so they arrive with the app closed.
@@ -139,7 +139,7 @@ export default function SettingsPage() {
             onClick={async () => {
               setTesting("sending");
               const res = await fetch("/api/test", { method: "POST" });
-              setTesting(res.ok ? "Sent — check your phone." : "Test failed.");
+              setTesting(res.ok ? "Sent - check your phone." : "Test failed.");
               setTimeout(() => setTesting(""), 6000);
             }}
           >
@@ -288,7 +288,7 @@ export default function SettingsPage() {
         <h2 className="sec-title">Agent access</h2>
         <div className="card">
           <p className="note">
-            A token lets an AI read and change this schedule from anywhere —
+            A token lets an AI read and change this schedule from anywhere -
             Claude, ChatGPT, Cursor, or anything that speaks MCP. It is shown
             once and stored only as a hash, so copy it now or make a new one.
           </p>
@@ -322,7 +322,7 @@ export default function SettingsPage() {
 
           {newToken && (
             <div className="token-reveal">
-              <p className="note">Copy this now — it will not be shown again.</p>
+              <p className="note">Copy this now - it will not be shown again.</p>
               <code>{newToken}</code>
               <button
                 className="ghost small"

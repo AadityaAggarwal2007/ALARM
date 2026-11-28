@@ -75,7 +75,7 @@ export default function RingGuard() {
     setError("");
 
     // The audio element must keep playing in every mode or iOS suspends the
-    // timers behind it — only SIREN actually makes it audible.
+    // timers behind it - only SIREN actually makes it audible.
     if (next.wakeMode === "SIREN") void getAudio().ring();
     else void getAudio().ringSilent();
 
@@ -106,7 +106,7 @@ export default function RingGuard() {
       .catch(() => {});
   }, []);
 
-  // Server poll — the authority, and what catches a block that came due while
+  // Server poll - the authority, and what catches a block that came due while
   // this tab was closed or asleep.
   useEffect(() => {
     let alive = true;
@@ -131,7 +131,7 @@ export default function RingGuard() {
     };
   }, [beginRinging]);
 
-  // Local tick — fires the instant a block is due, without waiting for a poll,
+  // Local tick - fires the instant a block is due, without waiting for a poll,
   // and keeps working if the network drops.
   useEffect(() => {
     const id = setInterval(async () => {
@@ -177,7 +177,7 @@ export default function RingGuard() {
     return () => clearInterval(id);
   }, [armed]);
 
-  // How many enforced blocks are still ahead today — the indicator only
+  // How many enforced blocks are still ahead today - the indicator only
   // matters when something is actually relying on it.
   useEffect(() => {
     const count = async () => {
@@ -239,7 +239,7 @@ export default function RingGuard() {
       setStreak(0);
       setAttempts((a) => a + 1);
       setInput("");
-      setError("Wrong — streak reset.");
+      setError("Wrong - streak reset.");
       setChallenge(makeChallenge(task.challengeType, task.difficulty));
       setShake(true);
       setTimeout(() => setShake(false), 400);
@@ -269,7 +269,7 @@ export default function RingGuard() {
 
   if (!task) {
     // Nothing ringing. Show whether the app is actually able to ring, but only
-    // while a block is still counting on it — otherwise this is just noise.
+    // while a block is still counting on it - otherwise this is just noise.
     if (enforcedToday === 0) return null;
 
     const live = armed && audioReady;
@@ -281,7 +281,7 @@ export default function RingGuard() {
         <span className={`dot${live ? "" : " warn"}`} />
         {live
           ? `Armed · ${enforcedToday} enforced block${enforcedToday > 1 ? "s" : ""} ahead`
-          : "Not armed — tap here so alarms can ring"}
+          : "Not armed - tap here so alarms can ring"}
       </button>
     );
   }

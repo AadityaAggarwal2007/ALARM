@@ -4,7 +4,7 @@
  *
  * Each model gets the real MCP tool definitions and a plain-English task, runs
  * a real agentic loop against the live API, and is then judged on what ended up
- * in the database — not on whether its JSON looked plausible.
+ * in the database - not on whether its JSON looked plausible.
  *
  * Sequential by design, one model at a time with a gap between, because the
  * pool allows roughly one Claude request per account before a 429.
@@ -28,10 +28,10 @@ if (!MODEL || !TOKEN) {
 const NS = "eval";
 
 /**
- * EVAL SAFETY — read before pointing this at anything you care about.
+ * EVAL SAFETY - read before pointing this at anything you care about.
  *
  * Namespacing the artifacts is not enough. A model is free to send a selector
- * with no key — "all Friday blocks" — and the API will act on it. During one
+ * with no key - "all Friday blocks" - and the API will act on it. During one
  * run that split the user's real wake-up rule, moving its Fridays onto a
  * separate rule with a different alarm mode, and flipped two of their own
  * blocks from SIREN to VIBRATE. Everything was restored by hand afterwards.
@@ -62,7 +62,7 @@ const TOOLS = [
     name: "apply_plan",
     description:
       "The single write tool. Send every intent as ONE plan; do not loop one call per block. A whole term of classes is one `schedule` op with `repeat`. \"Make the Friday ones vibrate\" is one `update` op with a weekday selector. " +
-      "Nothing repeats unless you pass `repeat`. update/delete never rewrite a repeating rule unless you pass `scope` (this|future|all); if your selector hits rule-generated blocks without a scope the call is REFUSED with needsScope and nothing is written — relay that question to the user rather than guessing. " +
+      "Nothing repeats unless you pass `repeat`. update/delete never rewrite a repeating rule unless you pass `scope` (this|future|all); if your selector hits rule-generated blocks without a scope the call is REFUSED with needsScope and nothing is written - relay that question to the user rather than guessing. " +
       'Times are local wall-clock: "16:00-18:00", never ISO or UTC. Dates are "YYYY-MM-DD". ' +
       'Ops: schedule {key,title,category,sub,time,date|dates,repeat:{weekdays,until},note,enforce:{mode,challenge,difficulty,streak,say},remind}, update {where,set,scope}, delete {where,scope}, goal {title,metric,direction,target,scope,until}, goal_delete, inbox, rule. ' +
       'Selector `where`: {key,category,sub,note,from,to,weekdays,nth:odd|even,enforced,ids}. ' +

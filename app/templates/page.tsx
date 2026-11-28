@@ -246,7 +246,7 @@ export default function TemplatesPage() {
               <p className="row-title">Enforce every occurrence</p>
               <p className="note">
                 Every generated block rings until solved. A daily wake-up is
-                just this — one repeat, enforced.
+                just this - one repeat, enforced.
               </p>
             </div>
             <label className="switch">

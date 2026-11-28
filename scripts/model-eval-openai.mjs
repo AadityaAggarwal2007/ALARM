@@ -6,7 +6,7 @@
  * formats differ in every part that matters: tools are wrapped in a `function`
  * envelope, arguments arrive as a JSON *string* that has to be parsed and can
  * be malformed, and results go back as `role: "tool"` messages keyed by id.
- * Scoring is identical — read the database, not the model's own account of
+ * Scoring is identical - read the database, not the model's own account of
  * what it did.
  *
  *   OPENROUTER_KEY=... DISCIPLINE_TOKEN=... node scripts/model-eval-openai.mjs <model>
@@ -28,10 +28,10 @@ if (!MODEL || !TOKEN || !KEY) {
 const NS = "eval";
 
 /**
- * EVAL SAFETY — read before pointing this at anything you care about.
+ * EVAL SAFETY - read before pointing this at anything you care about.
  *
  * Namespacing the artifacts is not enough. A model is free to send a selector
- * with no key — "all Friday blocks" — and the API will act on it. During one
+ * with no key - "all Friday blocks" - and the API will act on it. During one
  * run that split the user's real wake-up rule, moving its Fridays onto a
  * separate rule with a different alarm mode, and flipped two of their own
  * blocks from SIREN to VIBRATE. Everything was restored by hand afterwards.

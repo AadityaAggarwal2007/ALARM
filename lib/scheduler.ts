@@ -7,7 +7,7 @@ const TICK_MS = 500;
 
 /**
  * An enforced block keeps buzzing until its challenge is solved. One
- * notification is a chime you sleep through, so the burst repeats — see
+ * notification is a chime you sleep through, so the burst repeats - see
  * app/page.tsx for the client half.
  */
 const RING_INTERVAL_MS = Number(process.env.ALARM_BUZZ_INTERVAL_MS || 1_000);

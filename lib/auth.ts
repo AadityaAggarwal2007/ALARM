@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createHash } from "crypto";
 
-// Never hardcode the real password here — this file is committed. It lives in
+// Never hardcode the real password here - this file is committed. It lives in
 // .env.local, which is gitignored. With no ALARM_PASSWORD set the app fails
 // closed rather than falling back to a guessable default.
 const PASSWORD = process.env.ALARM_PASSWORD || "";

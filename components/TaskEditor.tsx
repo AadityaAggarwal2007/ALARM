@@ -418,7 +418,7 @@ export default function TaskEditor({
 
             <p className="note">
               {value.wakeMode === "SILENT" &&
-                "One notification, then nothing. It will not nag you — but you still have to solve the challenge to clear the block."}
+                "One notification, then nothing. It will not nag you - but you still have to solve the challenge to clear the block."}
               {value.wakeMode === "VIBRATE" &&
                 "Notifications repeat about once a second, so the phone buzzes continuously until solved. No sound from the app. Put the phone on the silent switch so the notifications vibrate instead of chiming."}
               {value.wakeMode === "SIREN" &&
@@ -435,7 +435,7 @@ export default function TaskEditor({
                 note={
                   vibrationSupported()
                     ? "Vibrate alongside the sound."
-                    : "iOS Safari has no vibration API, so this does nothing on an iPhone — the repeating notifications are what buzz there."
+                    : "iOS Safari has no vibration API, so this does nothing on an iPhone - the repeating notifications are what buzz there."
                 }
                 checked={value.vibrate}
                 onChange={(v) => set("vibrate", v)}

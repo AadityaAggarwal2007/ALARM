@@ -5,7 +5,7 @@ import { buildContext, buildAnalyticsSummary } from "@/lib/ai/context";
 export const dynamic = "force-dynamic";
 
 /** The single read endpoint: schedule, rules, goals, inbox, and optionally
- *  the discipline summary — in one response. */
+ *  the discipline summary - in one response. */
 export async function GET(request: Request) {
   const denied = await requireAgent(request);
   if (denied) return denied;

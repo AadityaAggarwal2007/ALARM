@@ -1,7 +1,7 @@
 /**
  * Wall-clock time in, wall-clock time out.
  *
- * Every AI-facing surface speaks local strings — "2026-09-07", "16:00" — and
+ * Every AI-facing surface speaks local strings - "2026-09-07", "16:00" - and
  * never ISO/UTC. Models reason about "Monday at 4pm", not offsets, and our own
  * REST layer already hands back 08:00 IST as "02:30Z", which is precisely the
  * kind of thing a model silently gets wrong. Converting at the edge means the
@@ -55,7 +55,7 @@ export function parseSpan(value: string): Span {
  *
  * A bare number means HOURS. Every model that wrote "12 hours a week" as a
  * goal sent `target: 12`, and reading that as minutes turned a twelve-hour
- * target into a twelve-minute one — a silent sixty-fold error in the value the
+ * target into a twelve-minute one - a silent sixty-fold error in the value the
  * user cares most about. Minutes still work when said explicitly: "90m".
  */
 export function parseDuration(value: string | number): number {

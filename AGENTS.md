@@ -13,7 +13,7 @@ The design goal is blunt: **a term of classes should cost one call, not forty.**
 1. Open **Settings → Agent access**, create a token, copy it (shown once).
 2. Point any MCP client at `mcp/server.mjs`.
 
-Claude Code / Claude Desktop — add to your MCP config:
+Claude Code / Claude Desktop - add to your MCP config:
 
 ```json
 {
@@ -90,7 +90,7 @@ they were, under their own rule.
 ## Conventions
 
 - **Wall-clock only.** `"2026-09-07"`, `"16:00"`, `"16:00-18:00"`. Never ISO or
-  UTC — models get offsets wrong, and this removes the whole class of error.
+  UTC - models get offsets wrong, and this removes the whole class of error.
 - **Names, not ids.** Categories and subcategories are addressed by name and
   created on demand, so there is never a lookup call first.
 - **Keys.** An op with a `key` can be re-applied: the same plan sent twice edits
@@ -107,8 +107,8 @@ How you say "those ones" without fetching anything:
 | `key` | Blocks made under this plan key |
 | `category` / `sub` | By name |
 | `from` / `to` | Date range |
-| `weekdays` | `["FRIDAY"]` — "the Friday ones" |
-| `nth` | `odd` \| `even` — **"half of them"** |
+| `weekdays` | `["FRIDAY"]` - "the Friday ones" |
+| `nth` | `odd` \| `even` - **"half of them"** |
 | `enforced` | Only enforced blocks, or only unenforced |
 | `ids` | Explicit escape hatch |
 
@@ -163,7 +163,7 @@ before any of it is written, so a bad op late in a plan cannot half-apply.
 
 Rules are materialised **60 days ahead** on a rolling basis and topped up daily,
 so `until` may reach far beyond what `get_schedule` returns. Rows have to exist
-to be rung, dragged or graded — the discipline record lives on the row.
+to be rung, dragged or graded - the discipline record lives on the row.
 
 Deleting one occurrence writes a **tombstone**, so the daily pass does not
 resurrect it.

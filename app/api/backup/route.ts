@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
-/** Full export. Push subscriptions are deliberately excluded — they are device
+/** Full export. Push subscriptions are deliberately excluded - they are device
  *  secrets and are worthless on a restore anyway. */
 export async function GET() {
   const [categories, subCategories, tasks, templates, repeats, undef, goals] =

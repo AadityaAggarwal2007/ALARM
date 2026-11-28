@@ -199,7 +199,7 @@ export default function TodayPage() {
       {loaded && tasks.length === 0 && (
         <div className="card">
           <p className="note">
-            No blocks for this day. Add one — and switch on Enforce if it is a
+            No blocks for this day. Add one - and switch on Enforce if it is a
             block you intend to actually keep.
           </p>
         </div>
@@ -269,7 +269,7 @@ function TaskCard({
   const end = new Date(task.endTime);
   const live = now >= start.getTime() && now < end.getTime();
 
-  // How the enforcement actually went — the thing a planner alone cannot show.
+  // How the enforcement actually went - the thing a planner alone cannot show.
   let record: string | null = null;
   if (task.enforce) {
     if (task.dismissedAt) {

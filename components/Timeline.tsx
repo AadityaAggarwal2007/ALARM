@@ -6,7 +6,7 @@ import { dateKey, minutesOfDay, parseDateKey } from "@/lib/time";
 import type { Task } from "@/lib/types";
 
 const HOUR_PX = 56;
-/** Blocks land on 5-minute boundaries — fine enough to be useful, coarse
+/** Blocks land on 5-minute boundaries - fine enough to be useful, coarse
  *  enough that a thumb on a phone can hit it. */
 const SNAP_MIN = 5;
 const MIN_DURATION_MIN = 15;

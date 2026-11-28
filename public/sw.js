@@ -15,7 +15,7 @@ self.addEventListener("push", (event) => {
     (async () => {
       // iOS only vibrates for a notification it considers NEW. Re-showing the
       // same tag (even with renotify) can land silently, which defeats the
-      // whole point of a vibrate-only alarm — so each push gets a unique tag and
+      // whole point of a vibrate-only alarm - so each push gets a unique tag and
       // the previous one is closed first, leaving a single visible card that
       // still alerts every time.
       const existing = await self.registration.getNotifications();
